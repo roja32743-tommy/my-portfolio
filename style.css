@@ -1,3 +1,26 @@
+:root {
+    --bg-color: #f5f3ff;
+    --text-color: #252044;
+    --header-bg: #211b45;
+    --card-bg: #ffffff;
+    --primary-color: #49308c;
+    --heading-color: #49308c;
+    --border-color: #e2d9ff;
+    --shadow: 0 5px 20px rgba(50, 30, 90, 0.08);
+    --btn-text: #ffffff;
+}
+
+[data-theme="dark"] {
+    --bg-color: #151326;
+    --text-color: #f1edff;
+    --header-bg: #0d0b1c;
+    --card-bg: #24213b;
+    --primary-color: #a78bfa;
+    --heading-color: #c4b5fd;
+    --border-color: #494064;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    --btn-text: #151326;
+}
 
 * {
     margin: 0;
@@ -8,13 +31,14 @@
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f5f3ff;
-    color: #252044;
+    background: var(--bg-color);
+    color: var(--text-color);
     line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
 }
 
 header {
-    background: #211b45;
+    background: var(--header-bg);
     color: white;
     padding: 25px 8%;
     text-align: center;
@@ -33,7 +57,7 @@ nav {
 }
 
 nav a {
-    color: #e9ddff;
+    color: #ffffff;
     text-decoration: none;
     font-weight: 600;
     transition: 0.3s;
@@ -41,6 +65,11 @@ nav a {
 
 nav a:hover {
     color: #c4a7ff;
+}
+
+nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }
 
 a:focus-visible,
@@ -58,7 +87,7 @@ section {
 }
 
 section h2 {
-    color: #5b3caa;
+    color: var(--heading-color);
     font-size: 30px;
     margin-bottom: 20px;
 }
@@ -73,15 +102,15 @@ ul {
 }
 
 article {
-    background: white;
+    background: var(--card-bg);
     padding: 30px;
     border-radius: 16px;
-    border: 1px solid #e2d9ff;
-    box-shadow: 0 5px 20px rgba(50, 30, 90, 0.08);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
 }
 
 article h3 {
-    color: #6543b5;
+    color: var(--heading-color);
     margin-bottom: 12px;
 }
 
@@ -90,7 +119,8 @@ form {
     flex-direction: column;
     gap: 14px;
     max-width: 550px;
-    background: white;
+    background: var(--card-bg);
+    color: var(--text-color);
     padding: 28px;
     border-radius: 16px;
     box-shadow: 0 5px 20px rgba(50, 30, 90, 0.08);
@@ -104,7 +134,9 @@ input,
 textarea {
     width: 100%;
     padding: 13px;
-    border: 1px solid #b9a8df;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-color);
     border-radius: 8px;
     font-size: 16px;
     font-family: inherit;
@@ -116,10 +148,10 @@ textarea:focus {
 }
 
 button {
-    background: #6543b5;
-    color: white;
+    background: var(--primary-color);
+    color: var(--btn-text);
     padding: 14px;
-    border: none;
+    border: 2px solid var(--primary-color);
     border-radius: 8px;
     font-size: 16px;
     font-weight: 600;
@@ -128,11 +160,13 @@ button {
 }
 
 button:hover {
-    background: #49308c;
+    background: #211b45;
+    color: #ffffff;
+    border-color: #211b45;
 }
 
 footer {
-    background: #211b45;
+    background: var(--header-bg);
     color: white;
     text-align: center;
     padding: 22px;
@@ -167,7 +201,7 @@ footer {
 }
 
 #home h3 {
-    color: #7650c9;
+    color: var(--heading-color);
     margin-bottom: 15px;
 }
 
@@ -178,8 +212,8 @@ footer {
 
 #home a {
     display: inline-block;
-    background: #6543b5;
-    color: white;
+    background: var(--primary-color);
+    color: var(--btn-text);
     text-decoration: none;
     padding: 12px 25px;
     border-radius: 8px;
@@ -187,7 +221,8 @@ footer {
 }
 
 #home a:hover {
-    background: #49308c;
+    background: #2d1b69;
+    color: #ffffff;
 }
 
 .skills-container {
@@ -197,11 +232,11 @@ footer {
 }
 
 .skill-card {
-    background: white;
+    background: var(--card-bg);
     padding: 25px;
     text-align: center;
     border-radius: 14px;
-    border: 1px solid #e2d9ff;
+    border: 1px solid var(--border-color);
     box-shadow: 0 5px 15px rgba(50, 30, 90, 0.08);
     transition: transform 0.3s;
 }
@@ -211,7 +246,7 @@ footer {
 }
 
 .skill-card h3 {
-    color: #6543b5;
+    color: var(--heading-color);
     margin-bottom: 8px;
 }
 
@@ -226,11 +261,12 @@ footer {
 }
 
 .project-card {
-    background: white;
+    background: var(--card-bg);
+    color: var(--text-color);
     padding: 30px;
     border-radius: 15px;
-    border: 1px solid #e2d9ff;
-    box-shadow: 0 5px 20px rgba(50, 30, 90, 0.08);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
     transition: transform 0.3s;
 }
 
@@ -239,13 +275,13 @@ footer {
 }
 
 .project-card h3 {
-    color: #6543b5;
+    color: var(--heading-color);
     font-size: 22px;
     margin-bottom: 15px;
 }
 
 .project-tech {
-    color: #6543b5;
+    color: var(--heading-color);
     font-weight: bold;
     margin-top: 15px;
 }
@@ -268,74 +304,35 @@ footer {
 .social-links {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 20px;
     padding: 25px;
 }
 
 .social-links a {
-    color: #6543b5;
+    background: var(--card-bg);
+    color: var(--text-color);
     font-weight: bold;
     text-decoration: none;
     padding: 10px 20px;
-    border: 1px solid #6543b5;
+    border: 2px solid var(--border-color);
     border-radius: 8px;
     transition: 0.3s;
 }
 
 .social-links a:hover {
-    background: #6543b5;
-    color: white;
+    background: var(--primary-color);
+    color: var(--btn-text);
 }
 
-.social-links {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    padding: 25px;
+@media (min-width: 700px) {
+    .project-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-.social-links a {
-    color: #6543b5;
-    font-weight: bold;
-    text-decoration: none;
-    padding: 10px 20px;
-    border: 1px solid #6543b5;
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.social-links a:hover {
-    background: #6543b5;
-    color: white;
-}
-
-.social-links a {
-    background-color: #ffffff;
-    color: #49308c;
-    border: 2px solid #49308c;
-    font-weight: bold;
-}
-
-.social-links a:hover {
-    background-color: #49308c;
-    color: #ffffff;
-}
-.skills-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-}
-
-.skill-card,
-.project-card {
-    background: #ffffff;
-    color: #333333;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-nav a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 6px;
+@media (min-width: 1000px) {
+    .project-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
