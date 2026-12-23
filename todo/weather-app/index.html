@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="weather-container">
+        <h1>Weather Dashboard</h1>
+        <p>Search for a city to check its current weather.</p>
+
+        <form id="search-form">
+            <input
+                type="text"
+                id="city-input"
+                placeholder="Enter city name..."
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <section id="weather-result" class="weather-result" hidden>
+            <h2 id="city-name"></h2>
+            <p id="weather-description"></p>
+
+            <div class="weather-details">
+                <div class="weather-card">
+                    <h3>Temperature</h3>
+                    <p id="temperature">--</p>
+                </div>
+
+                <div class="weather-card">
+                    <h3>Humidity</h3>
+                    <p id="humidity">--</p>
+                </div>
+
+                <div class="weather-card">
+                    <h3>Wind Speed</h3>
+                    <p id="wind-speed">--</p>
+                </div>
+
+                <div class="weather-card">
+                    <h3>Feels Like</h3>
+                    <p id="feels-like">--</p>
+                </div>
+            </div>
+
+            <p id="updated-time"></p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
